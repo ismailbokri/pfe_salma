@@ -1,0 +1,82 @@
+<div class="layout-container">
+  <app-sidebar></app-sidebar>
+  <div class="main-content">
+    <app-topbar></app-topbar>
+    <router-outlet></router-outlet>
+    <div class="homepage" *ngIf="isHomePage">
+      <!-- Section Héro -->
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Assistant IA DevBot</h1>
+          <p class="subtitle">Votre compagnon intelligent pour résoudre les défis du développement</p>
+          <p class="description">
+            Ne perdez plus de temps à résoudre les mêmes problèmes. Notre chatbot alimenté par l’IA fournit des solutions instantanées et précises à partir de la base de connaissances de votre équipe.
+          </p>
+          <div class="cta-buttons">
+            <button class="primary-btn" routerLink="/home/chatbot">Essayer DevBot maintenant</button>
+            <button class="secondary-btn">En savoir plus</button>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="assets/img/AI_Assistant_Illustration.jpg" alt="Illustration Assistant IA">
+        </div>
+      </section>
+
+      <!-- Section Comment ça marche -->
+      <section class="how-it-works">
+        <h2>Comment ça fonctionne</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <img src="assets/img/Ask_Question.jpg" alt="Poser une question">
+            </div>
+            <h3>Posez une question</h3>
+            <p >Décrivez simplement votre problème de développement ou votre message d’erreur</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <img src="assets/img/AI_Search.jpg" alt="Recherche IA" style="padding: 15px;">
+            </div>
+            <h3>Recherche alimentée par l’IA</h3>
+            <p>Notre bot recherche dans la base de connaissances de votre équipe</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <img src="assets/img/Get_Solution.jpg" alt="Obtenir une solution">
+            </div>
+            <h3>Obtenez des solutions</h3>
+            <p>Recevez des solutions précises avec des exemples de code et des explications détaillées</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Avantages -->
+      <section class="benefits">
+        <div class="benefits-content">
+          <h2>Pourquoi choisir DevBot ?</h2>
+          <ul class="benefits-list">
+            <li>Gagnez du temps en évitant de résoudre plusieurs fois les mêmes problèmes</li>
+            <li>Construisez une base de connaissances centralisée pour votre équipe</li>
+            <li>Obtenez des solutions cohérentes dans toute votre organisation</li>
+            <li>Améliorez la productivité de l’équipe et la qualité du code</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Pied de page -->
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-info">
+            <p>© 2025 DevBot IA. Tous droits réservés.</p>
+          </div>
+          <div class="footer-links">
+            <a>À propos</a>
+            <a>Documentation</a>
+            <a>Politique de confidentialité</a>
+            <a>Contact</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>

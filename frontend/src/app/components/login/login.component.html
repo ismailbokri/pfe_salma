@@ -1,0 +1,49 @@
+<section id="reg_login">
+  <div class="container">
+    <div class="user signinBx">
+      <img src="https://www.soprahr.com/images/librariesprovider2/soprahr/service_1.jpg?sfvrsn=e81deadc_14" 
+           alt="Sopra HR Service" />
+      <div class="formBx">
+        <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+          <h2>Se connecter</h2>
+
+          <!-- Message d'erreur -->
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
+
+          <label>Entrer votre adresse mail</label>
+          <input type="email" 
+                 name="email" 
+                 [(ngModel)]="loginData.email"
+                 placeholder="votre@email.com" 
+                 required 
+                 [disabled]="isLoading"
+                 #email="ngModel" />
+
+          <label>Entrer votre mot de passe</label>
+          <input type="password" 
+                 name="password" 
+                 [(ngModel)]="loginData.password"
+                 placeholder="Votre mot de passe" 
+                 required 
+                 [disabled]="isLoading"
+                 #password="ngModel" />
+
+          <button type="submit" 
+                  [disabled]="loginForm.invalid || isLoading"
+                  class="submit-btn">
+            <span *ngIf="!isLoading">Connexion</span>
+            <span *ngIf="isLoading">Connexion en cours...</span>
+          </button>
+
+          <p class="signup">
+            Vous n'avez pas de compte ?
+            <a routerLink="/signup" (click)="toggleForm()">Inscription.</a>
+          </p>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

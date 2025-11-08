@@ -1,0 +1,82 @@
+<br><br>
+<br>
+
+
+<div class="users-list-container">
+  <h2>Liste des utilisateurs</h2>
+
+  <!-- Indicateur de chargement -->
+  <div *ngIf="loading" class="loading">
+    Chargement en cours...
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+    <button (click)="errorMessage = ''" class="close-error">×</button>
+  </div>
+
+
+
+<button class="add-btn" (click)="navigateToAddUser()">
+  + Ajouter un utilisateur
+</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Rôle</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users; let i = index">
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <button class="edit-btn" (click)="openEditPopup(i)">Modifier</button>
+          <button class="delete-btn" (click)="deleteUser(i)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Message si aucun utilisateur -->
+  <div *ngIf="users.length === 0 && !loading" class="no-users">
+    Aucun utilisateur trouvé.
+  </div>
+</div>
+
+
+<!-- Popup Modifier -->
+<div class="popup-overlay" *ngIf="showEditPopup">
+  <div class="popup-content">
+    <h3>Modifier l'utilisateur</h3>
+    <form (ngSubmit)="updateUser()" #editForm="ngForm" novalidate>
+      <label>Nom</label>
+      <input name="name" [(ngModel)]="editUserData.name" required />
+
+      <label>Email</label>
+      <input type="email" name="email" [(ngModel)]="editUserData.email" required />
+
+      <label>Rôle</label>
+      <select name="role" [(ngModel)]="editUserData.role">
+        <option value="admin">Administrateur</option>
+        <option value="developer">Développeur</option>
+        <option value="ga">Responsable GA</option>
+        <option value="paie">Responsable Paie</option>
+        <option value="dsn">Responsable DSN</option>
+      </select>
+
+      <div class="buttons">
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          {{ loading ? 'Mise à jour...' : 'Mettre à jour' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="closeEditPopup()">Annuler</button>
+      </div>
+    </form>
+  </div>
+</div>

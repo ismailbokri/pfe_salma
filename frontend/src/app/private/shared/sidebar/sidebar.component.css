@@ -1,0 +1,140 @@
+/* ===== Sidebar Styles ===== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  background: linear-gradient(180deg, #f8f9ff 0%, #e9ecff 100%);
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: 1.5rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+/* ===== Brand Section ===== */
+.sidebar-brand {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a1a2e;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.sidebar-brand:hover {
+  color: #4361ee;
+}
+
+.sidebar-brand-icon {
+  color: #4361ee;
+  font-size: 1.8rem;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-brand-icon:hover {
+  transform: rotate(15deg);
+}
+
+/* ===== Divider ===== */
+.sidebar-divider {
+  border: 0;
+  height: 1px;
+  background: #d1d9ff;
+  margin: 1rem 1.5rem;
+}
+
+/* ===== Nav Items ===== */
+.nav-item {
+  list-style: none;
+  margin: 0.5rem 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  color: #1a1a2e;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  border-radius: 10px;
+  margin: 0 1rem;
+  transition: all 0.3s ease;
+}
+
+.nav-link i {
+  color: #4361ee;
+  font-size: 1.1rem;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover {
+  background: #eef3ff;
+  color: #4361ee;
+  transform: translateX(4px);
+}
+
+.nav-link:hover i {
+  transform: scale(1.2);
+}
+
+/* ===== Active Link ===== */
+.nav-item.active .nav-link,
+.nav-link.active {
+  background: linear-gradient(135deg, #4361ee, #6b7bff);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(67, 97, 238, 0.2);
+}
+
+.nav-item.active .nav-link i,
+.nav-link.active i {
+  color: #ffffff;
+}
+
+/* ===== Scrollbar Styling ===== */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: #c3cfff;
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: #a8b7ff;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}

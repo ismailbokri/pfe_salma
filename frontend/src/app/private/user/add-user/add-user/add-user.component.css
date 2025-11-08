@@ -1,0 +1,80 @@
+/* même conteneur central que Users List */
+.add-user-container {
+  max-width: 800px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Titre bleu / mauve comme dans Users List */
+.add-user-container h2 {
+  color: #3a52aa;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Alignement des labels et inputs */
+.add-user-container label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+  color: #333;
+}
+
+.add-user-container input,
+.add-user-container select {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.add-user-container input:focus,
+.add-user-container select:focus {
+  outline: none;
+  border-color: #3a52aa;
+  box-shadow: 0 0 4px #3a52aa;
+}
+
+/* Boutons dans le même style que Users List */
+.add-user-container .buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.add-user-container .btn-primary {
+  background: #3a52aa;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.add-user-container .btn-primary:hover {
+  background: #2f08af;
+}
+
+.add-user-container .btn-secondary {
+  background: #777;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-user-container .btn-secondary:hover {
+  background: #555;
+}

@@ -1,0 +1,106 @@
+<div class="add-user-container">
+  <h2>Ajouter un nouvel utilisateur</h2>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+    <button type="button" class="close-btn" (click)="clearError()">&times;</button>
+  </div>
+
+  <!-- Indicateur de chargement -->
+  <div *ngIf="isLoading" class="loading">
+    Création de l'utilisateur en cours...
+  </div>
+
+  <form (ngSubmit)="addUser()" #addUserForm="ngForm" novalidate [class.disabled]="isLoading">
+    
+    <div class="form-group">
+      <label for="name">Nom *</label>
+      <input 
+        id="name" 
+        name="name" 
+        type="text" 
+        [(ngModel)]="newUser.name" 
+        required 
+        [disabled]="isLoading"
+        #name="ngModel"
+        [class.invalid]="name.invalid && name.touched">
+      <div *ngIf="name.invalid && name.touched" class="validation-error">
+        Le nom est obligatoire
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input 
+        id="email" 
+        name="email" 
+        type="email" 
+        [(ngModel)]="newUser.email" 
+        required 
+        [disabled]="isLoading"
+        #email="ngModel"
+        [class.invalid]="email.invalid && email.touched">
+      <div *ngIf="email.invalid && email.touched" class="validation-error">
+        L'email est obligatoire
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Mot de passe *</label>
+      <input 
+        id="password" 
+        name="password" 
+        type="password" 
+        [(ngModel)]="newUser.password" 
+        required 
+        minlength="6"
+        [disabled]="isLoading"
+        #password="ngModel"
+        [class.invalid]="password.invalid && password.touched">
+      <div *ngIf="password.invalid && password.touched" class="validation-error">
+        <div *ngIf="password.errors?.['required']">Le mot de passe est obligatoire</div>
+        <div *ngIf="password.errors?.['minlength']">Le mot de passe doit contenir au moins 6 caractères</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="role">Rôle *</label>
+      <select 
+        id="role" 
+        name="role" 
+        [(ngModel)]="newUser.role" 
+        required 
+        [disabled]="isLoading"
+        #role="ngModel"
+        [class.invalid]="role.invalid && role.touched">
+        <option value="" disabled>Choisir un rôle</option>
+        <option value="admin">Administrateur</option>
+        <option value="user">Utilisateur</option>
+        <option value="developer">Développeur</option>
+        <option value="ga">Responsable GA</option>
+        <option value="paie">Responsable Paie</option>
+        <option value="dsn">Responsable DSN</option>
+      </select>
+      <div *ngIf="role.invalid && role.touched" class="validation-error">
+        Le rôle est obligatoire
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button 
+        type="submit" 
+        class="btn btn-primary" 
+        [disabled]="addUserForm.invalid || isLoading">
+        {{ isLoading ? 'Création...' : 'Ajouter' }}
+      </button>
+      <button 
+        type="button" 
+        class="btn btn-secondary" 
+        (click)="cancel()" 
+        [disabled]="isLoading">
+        Annuler
+      </button>
+    </div>
+  </form>
+</div>

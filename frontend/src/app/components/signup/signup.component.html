@@ -1,0 +1,70 @@
+<section id="reg_login">
+  <div class="container">
+    <div class="user signinBx">
+      <img src="https://www.soprahr.com/images/librariesprovider2/soprahr/service_1.jpg?sfvrsn=e81deadc_14" alt="Sopra HR Service" />
+      <div class="formBx">
+
+        <form (ngSubmit)="onSubmit()">
+          <h2>Inscription</h2>
+          
+          <!-- Messages d'alerte avec @if -->
+          @if (errorMessage) {
+            <div class="alert alert-error">
+              {{ errorMessage }}
+            </div>
+          }
+          
+          @if (successMessage) {
+            <div class="alert alert-success">
+              {{ successMessage }}
+            </div>
+          }
+
+          <input 
+            type="text" 
+            name="name" 
+            placeholder="Nom & Prénom" 
+            [value]="newUser.name"
+            (input)="onInputChange($event, 'name')"
+            required 
+          />
+          
+          <input 
+            type="email" 
+            name="email" 
+            placeholder="Adresse Email" 
+            [value]="newUser.email"
+            (input)="onInputChange($event, 'email')"
+            required 
+          />
+          
+          <input 
+            type="password" 
+            name="password" 
+            placeholder="Nouveau mot de passe" 
+            [value]="newUser.password"
+            (input)="onInputChange($event, 'password')"
+            required 
+          />
+          
+          <input 
+            type="password" 
+            name="confirmPassword" 
+            placeholder="Confirmer mot de passe" 
+            [value]="newUser.confirmPassword"
+            (input)="onInputChange($event, 'confirmPassword')"
+            required 
+          />
+          
+<button type="submit">S'inscrire</button>
+          
+          <p class="signup">
+            Vous avez déjà un compte ?
+            <a href="/login" (click)="closeForm($event)">Se connecter.</a>
+          </p>
+          
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
